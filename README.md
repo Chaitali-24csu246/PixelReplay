@@ -1,3 +1,4 @@
+<img width="2940" height="1468" alt="pixelreplay image" src="https://github.com/user-attachments/assets/24fa16c4-0f9b-4f5a-846d-3c3d31109d36" />
 # PixelReplay
 
 A pastel arcade pixel studio for Script Wars 2026 · Task 02. Draw on a 16×16 DOM grid while Mochi the hamster runs alongside your brush. Scrub through each stroke, loop a replay, or export the result.
