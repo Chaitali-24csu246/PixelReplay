@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PixelReplay · 16×16 studio</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="boot"><div class="wheel"><span class="pet"></span></div><strong>PixelReplay</strong></div>
+<div id="app">
+<header><h1 id="logo" aria-label="PixelReplay">PixelReplay</h1>
+<div class="group"><button id="gallery" data-edit data-icon="folder">Gallery</button><button id="export" data-edit data-icon="save">Export</button><button id="settings" data-icon="gear" aria-label="Settings and shortcuts" title="Settings & shortcuts (?)"></button></div></header>
+<main>
+<aside class="panel tools"><h2>Tools</h2><div id="tools"></div>
+<div class="opts"><label>Size <select id="size" data-edit aria-label="Brush size"><option>1</option><option>2</option><option>3</option></select></label>
+<button data-edit id="mirror" data-icon="mirror" title="Mirror (M)">Off</button></div>
+<div class="pair"><button data-edit id="undo" data-icon="undo" aria-label="Undo" title="Undo (Ctrl/⌘ Z)"></button><button data-edit id="redo" data-icon="redo" aria-label="Redo" title="Redo (Ctrl Y)"></button></div>
+<button id="clear" data-edit data-icon="bin">Clear</button></aside>
+<section class="panel studio">
+<div class="titleline"><input aria-label="Artwork name" data-edit id="name" maxlength="32" value="Untitled"><span>16×16</span><button id="lines" data-icon="grid" aria-label="Toggle grid" title="Toggle grid (H)"></button></div>
+<div class="frame"><div id="grid" aria-label="16 by 16 drawing grid"></div><div id="cursor" hidden><div class="pet"></div><span></span></div></div>
+<div class="playline"><button id="replay" data-icon="play">Replay</button><input id="timeline" aria-label="Replay position" type="range" min="0" max="0" value="0"><select id="speed" aria-label="Replay speed"><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select><button id="loop" title="Loop" aria-label="Loop" aria-pressed="false" data-icon="loop"></button></div>
+<div class="playing" hidden id="playing"><button id="restart" title="Restart">↺</button><button id="back" aria-label="Previous stroke">◀</button><output id="position"></output><button id="forward" aria-label="Next stroke">▶</button><button id="full" title="Focus view">⛶</button><button id="stop">Done</button></div>
+</section>
+<aside class="panel colors"><h2>Colours</h2>
+<select data-edit id="palette" aria-label="Palette"></select><div id="swatches"></div>
+<div class="custom"><input type="color" data-edit id="color" value="#493254" aria-label="Custom colour"><input id="hex" data-edit aria-label="Hex colour" maxlength="7" value="#493254"></div>
+<div id="recent"></div>
+<div class="preview"><div id="mini"></div><div>Preview<br><small id="count">0 strokes</small></div></div>
+</aside>
+</main>
+<footer><button id="mochi" aria-label="Ask your hamster for a tip"><span class="pet"></span></button><div id="bubble"><strong id="petname">Mochi</strong><span id="tip" role="status">Pick a colour and drag! Try Gallery for starter art.</span></div><span id="saved">Ready</span><button id="sound" data-icon="sound" aria-label="Toggle effects" title="Sound effects"></button><button id="help" aria-label="Shortcuts">?</button></footer>
+</div>
+<dialog id="library"><form method="dialog"><button aria-label="Close">×</button></form><h2>Cartridge shelf</h2><p>Your current drawing autosaves. Keep a named copy before switching.</p>
+<div class="group"><button id="new">New</button><button id="keep">Save copy</button><button id="import">Import JSON</button><input type="file" accept=".json" hidden id="file"></div>
+<h3>My drawings</h3><div id="copies"></div><h3>Try a replay</h3><div id="starters"></div></dialog>
+<dialog id="downloads"><form method="dialog"><button aria-label="Close">×</button></form><h2>Take your art home</h2>
+<p>PNG keeps transparent pixels. GIF plays your current history on cream at the chosen speed.</p>
+<label>PNG size <select id="resolution"><option>16</option><option>256</option><option selected>512</option><option>1024</option></select> px</label>
+<div class="group"><button id="png">Save PNG</button><button id="gif">Replay GIF</button><button id="json">Project JSON</button></div><output id="exportNote"></output></dialog>
+<dialog id="prefs"><form method="dialog"><button aria-label="Close">×</button></form><h2>Studio settings</h2>
+<label>Hamster <select id="skin"><option>Mochi</option><option>Sesame</option><option>Marshmallow</option><option>Cocoa</option></select></label>
+<label>Accessory <select id="hat"><option>None</option><option>Beret</option><option>Bow</option><option>Headphones</option></select></label>
+<div id="checks"></div><h3>Shortcuts</h3><div id="shortcuts"></div>
+<p>Right-click to erase. Clear is undoable. During replay, use Done to return to the editor.</p></dialog>
+<script src="engine.js"></script><script src="app.js"></script>
+</body></html>
